@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mini Security Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="dashboard.html" class="nav-brand">
+                <span class="brand-icon">&gt;_</span>
+                <span class="brand-text">MINI<span class="accent">SEC</span>LAB</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link btn-nav">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="alertContainer" class="alert-container"></div>
+
+            <!-- Banner Info Tahap Pengembangan -->
+            <section class="dashboard-header">
+                <div>
+                    <span class="auth-tag">WORKSPACE // LAB_OVERVIEW</span>
+                    <h1 class="page-title">Dashboard Security Lab</h1>
+                    <p class="page-subtitle">Pilih modul kerentanan web untuk dipelajari dan diuji setelah backend terhubung.</p>
+                </div>
+                <div class="session-box">
+                    <span class="session-label">Status Backend:</span>
+                    <span class="session-value">Belum Terhubung</span>
+                </div>
+            </section>
+
+            <!-- Ringkasan Status (Tanpa Data Palsu) -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Modul Tersedia</span>
+                    <strong class="stat-value">4 Modul</strong>
+                    <span class="stat-note">Siap dikonfigurasi</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Status Sesi Pengguna</span>
+                    <strong class="stat-value">Guest / UI</strong>
+                    <span class="stat-note">Menunggu integrasi auth</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Lingkungan Lab</span>
+                    <strong class="stat-value">Localhost</strong>
+                    <span class="stat-note">Tahap 1: Frontend</span>
+                </div>
+            </section>
+
+            <!-- Filter & Daftar Modul Lab -->
+            <section class="modules-section">
+                <div class="section-toolbar">
+                    <h2 class="section-title">Daftar Modul Latihan</h2>
+                    <div class="filter-group" id="moduleFilters">
+                        <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+                        <button type="button" class="filter-btn" data-filter="auth">Authentication</button>
+                        <button type="button" class="filter-btn" data-filter="injection">Injection</button>
+                        <button type="button" class="filter-btn" data-filter="access">Access Control</button>
+                    </div>
+                </div>
+
+                <div class="modules-grid" id="modulesGrid">
+                    <article class="module-card" data-category="injection">
+                        <div class="module-top">
+                            <span class="badge badge-cyan">Injection</span>
+                            <span class="module-code">LAB-01</span>
+                        </div>
+                        <h3 class="module-title">SQL Injection (Login Bypass)</h3>
+                        <p class="module-desc">Memahami bagaimana kueri database yang tidak diparameterisasi dapat dimanipulasi melalui input form.</p>
+                        <div class="module-footer">
+                            <span class="module-status">Endpoint: Belum aktif</span>
+                            <button type="button" class="btn btn-outline btn-sm lab-launch-btn" data-lab="LAB-01: SQL Injection">
+                                Detail Modul
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="module-card" data-category="injection">
+                        <div class="module-top">
+                            <span class="badge badge-cyan">Injection</span>
+                            <span class="module-code">LAB-02</span>
+                        </div>
+                        <h3 class="module-title">Reflected &amp; Stored XSS</h3>
+                        <p class="module-desc">Menguji dampak input pengguna yang dirender langsung ke halaman HTML tanpa sanitasi atau escaping.</p>
+                        <div class="module-footer">
+                            <span class="module-status">Endpoint: Belum aktif</span>
+                            <button type="button" class="btn btn-outline btn-sm lab-launch-btn" data-lab="LAB-02: Cross-Site Scripting (XSS)">
+                                Detail Modul
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="module-card" data-category="access">
+                        <div class="module-top">
+                            <span class="badge badge-cyan">Access Control</span>
+                            <span class="module-code">LAB-03</span>
+                        </div>
+                        <h3 class="module-title">IDOR (Insecure Direct Object Reference)</h3>
+                        <p class="module-desc">Analisis celah kontrol akses ketika parameter ID objek dapat diubah untuk melihat data milik pengguna lain.</p>
+                        <div class="module-footer">
+                            <span class="module-status">Endpoint: Belum aktif</span>
+                            <button type="button" class="btn btn-outline btn-sm lab-launch-btn" data-lab="LAB-03: IDOR">
+                                Detail Modul
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="module-card" data-category="auth">
+                        <div class="module-top">
+                            <span class="badge badge-cyan">Authentication</span>
+                            <span class="module-code">LAB-04</span>
+                        </div>
+                        <h3 class="module-title">Weak Session &amp; Password Policy</h3>
+                        <p class="module-desc">Evaluasi manajemen sesi, penyimpanan hash password, serta perlindungan terhadap brute-force.</p>
+                        <div class="module-footer">
+                            <span class="module-status">Endpoint: Belum aktif</span>
+                            <button type="button" class="btn btn-outline btn-sm lab-launch-btn" data-lab="LAB-04: Weak Session & Password Policy">
+                                Detail Modul
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <p class="footer-text">Mini Security Lab &mdash; Lingkungan Pengujian &amp; Pembelajaran Keamanan Web</p>
+            <span class="status-badge">
+                <span class="status-dot"></span> Mode: Frontend Only
+            </span>
+        </div>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>

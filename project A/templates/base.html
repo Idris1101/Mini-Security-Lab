@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mini Security Lab{% endblock %}</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono untuk nuansa teknis/cybersecurity -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigasi Utama -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand">
+                <span class="brand-icon">&gt;_</span>
+                <span class="brand-text">MINI<span class="accent">SEC</span>LAB</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                {% block nav_links %}
+                <!-- Default navigasi (akan disesuaikan di masing-masing halaman) -->
+                <a href="/login" class="nav-link">Login</a>
+                <a href="/register" class="nav-link btn-nav">Register</a>
+                {% endblock %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Wadah Alert / Notifikasi Frontend & Backend -->
+            <div id="alertContainer" class="alert-container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <span>{{ message }}</span>
+                                <button type="button" class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p class="footer-text">Mini Security Lab &mdash; Lingkungan Pengujian &amp; Pembelajaran Keamanan Web</p>
+            <span class="status-badge">
+                <span class="status-dot"></span> Mode: Frontend Ready
+            </span>
+        </div>
+    </footer>
+
+    <!-- JavaScript Utama -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
